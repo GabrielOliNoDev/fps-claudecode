@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FPS Realista — Armas</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;color:#eee;user-select:none}
+  canvas{display:block}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#101214;font-size:20px;z-index:5}
+  #overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,12,14,.78);z-index:4;cursor:pointer}
+  #panel{max-width:560px;padding:28px 34px;background:rgba(24,27,30,.92);border:1px solid #3a4046;border-radius:10px}
+  #panel h1{margin:0 0 4px;font-size:22px;letter-spacing:.5px}
+  #panel .sub{color:#9aa4ad;margin-bottom:16px;font-size:14px}
+  #panel table{border-collapse:collapse;width:100%;font-size:15px}
+  #panel td{padding:4px 0}
+  #panel td:first-child{width:46%;color:#f2c14e;font-weight:600}
+  #panel .go{margin-top:18px;text-align:center;font-size:17px;color:#fff;background:#2e6f40;border-radius:6px;padding:10px}
+  #hud{position:fixed;right:28px;bottom:22px;text-align:right;z-index:2;text-shadow:0 1px 4px #000}
+  #ammo{font-size:44px;font-weight:700;letter-spacing:1px}
+  #ammo .ch{font-size:22px;color:#f2c14e;margin-left:3px}
+  #ammo .dim{font-size:22px;color:#aab;font-weight:500}
+  #slow{position:fixed;left:50%;top:18px;transform:translateX(-50%);display:none;z-index:2;background:rgba(0,0,0,.55);padding:4px 12px;border-radius:5px;font-size:14px}
+  #help{position:fixed;left:16px;top:14px;font-size:12px;line-height:1.5;color:#dfe5ea;opacity:.7;text-shadow:0 1px 3px #000;z-index:2}
+  #cross{position:fixed;left:50%;top:50%;width:0;height:0;z-index:2;transition:opacity .12s;--g:6px}
+  #cross i{position:absolute;background:#fff;box-shadow:0 0 2px #000}
+  #cross .l{width:6px;height:2px;left:calc(-6px - var(--g));top:-1px}
+  #cross .r{width:6px;height:2px;left:var(--g);top:-1px}
+  #cross .t{width:2px;height:6px;top:calc(-6px - var(--g));left:-1px}
+  #cross .b{width:2px;height:6px;top:var(--g);left:-1px}
+</style>
+</head>
+<body>
+<div id="loading">Carregando modelos…</div>
+<div id="overlay"><div id="panel">
+  <h1>FPS Realista — Arsenal</h1>
+  <div class="sub">10 armas com animações reais (sem inimigos, sem dano)</div>
+  <table>
+    <tr><td>Mouse</td><td>Olhar</td></tr>
+    <tr><td>1 a 0</td><td>Trocar de arma (1 pistola · 2 Deagle · 3 Colt · 4 M4A1 · 5 Winchester · 6 Carcano · 7 M14 · 8 SCAR · 9 MP5SD · 0 L118A1)</td></tr><tr><td>H</td><td>Guardar a arma</td></tr><tr><td>B</td><td>Modo de tiro (semi / rajada / auto)</td></tr>
+    <tr><td>Botão esquerdo</td><td>Atirar</td></tr>
+    <tr><td>Botão direito (segurar)</td><td>Mirar</td></tr>
+    <tr><td>R</td><td>Recarregar (com bala = tática, vazia = rápida)</td></tr>
+    <tr><td>W A S D · Shift · Espaço</td><td>Andar · Correr · Pular</td></tr>
+    <tr><td>V</td><td>Câmera lenta (para ver as animações)</td></tr>
+    <tr><td>Esc</td><td>Soltar o mouse</td></tr>
+  </table>
+  <div class="go">Clique para jogar</div>
+</div></div>
+<div id="hud"><div id="wname" style="font-size:16px;color:#f2c14e"></div><div id="ammo"></div></div><div id="info" style="position:fixed;left:16px;bottom:16px;font-size:12px;line-height:1.5;opacity:.7;max-width:440px;text-shadow:0 1px 3px #000"></div><div id="scope" style="position:fixed;inset:0;display:none;z-index:1;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 36vh,#000 36.2vh)"><div style="position:absolute;left:50%;top:calc(50% - 36vh);bottom:calc(50% - 36vh);width:1px;background:#000"></div><div style="position:absolute;top:50%;left:calc(50% - 36vh);right:calc(50% - 36vh);height:1px;background:#000"></div></div>
+<div id="slow">CÂMERA LENTA (V)</div>
+<div id="help">1-0 armas · B modo · R recarregar · botão direito mirar · V câmera lenta</div>
+<div id="cross"><i class="l"></i><i class="r"></i><i class="t"></i><i class="b"></i></div>
+<div id="sprinthint"></div>
+<script>
+/*GAME*/
+</script>
+</body>
+</html>
